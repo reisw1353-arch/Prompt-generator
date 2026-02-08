@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grok Face Maker - By Wesley</title>
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --card: #161b22;
+            --accent: #ff4d4d;
+            --text: #e6edf3;
+            --green: #2ecc71;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: var(--card);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid #30363d;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+        }
+
+        .by-wesley {
+            font-size: 0.7rem;
+            color: #8b949e;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: none; /* Aparece só quando gera */
+        }
+
+        h2 { margin-top: 0; margin-bottom: 5px; }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 15px 0;
+        }
+
+        .cat-item {
+            background: #21262d;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            border: 1px solid #30363d;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: white;
+            box-sizing: border-box;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        button#gen-btn {
+            width: 100%;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(45deg, #8e44ad, #f39c12);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        #output-area {
+            margin-top: 25px;
+            display: none;
+        }
+
+        .prompt-box {
+            background: #000;
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid #484f58;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #bdc3c7;
+            text-align: left;
+            margin-bottom: 10px;
+        }
+
+        .copy-btn {
+            background: var(--green);
+            color: #000;
+            font-weight: bold;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            width: 100%;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="credit" class="by-wesley">By: Wesley</div>
+    <h2>Grok Prompt AI 🤖</h2>
+    <p style="font-size: 0.9rem; color: #8b949e;">Crie prompts com rostos engraçados:</p>
+    
+    <div class="categories">
+        <span class="cat-item">🐾 Animais</span>
+        <span class="cat-item">🎸 Objetos</span>
+        <span class="cat-item">🍔 Comida</span>
+    </div>
+
+    <input type="text" id="userInput" placeholder="Ex: mosca com raiva">
+    <button id="gen-btn" onclick="gerarPrompt()">Gerar Prompt</button>
+
+    <div id="output-area">
+        <div class="prompt-box" id="promptText"></div>
+        <button id="copyBtn" class="copy-btn" onclick="copiar()">Copiar Script</button>
+    </div>
+</div>
+
+<script>
+    function gerarPrompt() {
+        const input = document.getElementById('userInput').value.toLowerCase();
+        const outputArea = document.getElementById('output-area');
+        const promptText = document.getElementById('promptText');
+        const credit = document.getElementById('credit');
+
+        if(input.trim() === "") return;
+
+        let faceExpression = "";
+        
+        if(input.includes("feliz") || input.includes("rindo")) {
+            faceExpression = "with a hilarious large human-like happy face, huge realistic smiling mouth showing teeth, big sparkling human eyes, goofy expression";
+        } else {
+            faceExpression = "with an incredibly angry human-like face, wide open human mouth screaming in rage, realistic human teeth, bulging furious eyes, hilarious exaggerated mad expression";
+        }
+
+        const finalPrompt = `A hilarious, hyper-realistic 8k 3D render of a ${input} ${faceExpression}. Photorealistic textures, cinematic lighting, studio background, sharp focus, masterpiece, very funny.`;
+
+        promptText.innerText = finalPrompt;
+        outputArea.style.display = 'block';
+        credit.style.display = 'block'; // Mostra o "By: Wesley"
+    }
+
+    function copiar() {
+        const text = document.getElementById('promptText').innerText;
+        const btn = document.getElementById('copyBtn');
+
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = "✅ COPIADO!";
+            btn.style.background = "#ffffff";
+            
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = "#2ecc71";
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>
